@@ -1,0 +1,25 @@
+# Visual Studio temporary files
+.vs/
+*.vsidx
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# dotenv files
+.env
+
+# Logs
+*.log

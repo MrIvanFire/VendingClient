@@ -1,0 +1,94 @@
+﻿<Window x:Class="VendingClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Личный кабинет франчайзи" Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+
+        <!-- 1. ВЕРХНЯЯ БЕЛАЯ ПОЛОСА -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#ddd" BorderThickness="0,0,0,1" Height="60">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Лого -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
+                    <Rectangle Width="35" Height="35" Fill="#2c3e50" RadiusX="4" RadiusY="4" Margin="0,0,10,0"/>
+                    <TextBlock Text="VENDING SYSTEM" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Foreground="#333"/>
+                </StackPanel>
+
+                <!-- Профиль -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Ellipse Width="35" Height="35" Fill="LightGray" Stroke="#ccc" StrokeThickness="1" Margin="0,0,10,0"/>
+                    <StackPanel Orientation="Horizontal" Cursor="Hand" MouseLeftButtonUp="Profile_Click">
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock x:Name="lblUserName" Text="Автоматов А.А." FontWeight="Bold" FontSize="14"/>
+                            <TextBlock x:Name="lblUserRole" Text="Администратор" FontSize="12" Foreground="Gray"/>
+                        </StackPanel>
+                        <TextBlock Text="▼" FontSize="10" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    </StackPanel>
+                    <Popup x:Name="ProfilePopup" Placement="Bottom" PlacementTarget="{Binding ElementName=lblUserName}" StaysOpen="False" PopupAnimation="Fade">
+                        <Border Background="White" BorderBrush="#ddd" BorderThickness="1" CornerRadius="4" Padding="0">
+                            <StackPanel Width="180">
+                                <Button Content="Мой профиль" Background="White" BorderThickness="0" Padding="15,10" HorizontalContentAlignment="Left" Click="BtnProfile_Click" Cursor="Hand"/>
+                                <Button Content="Мои сессии" Background="White" BorderThickness="0" Padding="15,10" HorizontalContentAlignment="Left" Cursor="Hand"/>
+                                <Separator Background="#eee"/>
+                                <Button Content="Выход" Background="#ffebee" Foreground="Red" BorderThickness="0" Padding="15,10" HorizontalContentAlignment="Left" Click="BtnLogout_Click" Cursor="Hand"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 2. ОСНОВНАЯ ЧАСТЬ (МЕНЮ + КОНТЕНТ) -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <!-- Левое меню -->
+                <ColumnDefinition Width="220"/>
+                <!-- Правая часть -->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- МЕНЮ (Все пункты на месте) -->
+            <StackPanel Grid.Column="0" Background="#1a1a1a">
+                <TextBlock Text=" навигация    ☰" Foreground="White" FontSize="24" HorizontalAlignment="Center" Margin="0,20,0,20" Cursor="Hand"/>
+
+                <Button Content="Главная" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14" Click="BtnHome_Click"/>
+                <Button Content="Монитор ТА" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14" Click="BtnMonitor_Click"/>
+                <Button Content="Детальные отчеты" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
+                <Button Content="Учет ТМЦ" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
+                <Button Content="Администрирование" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
+                <Button Content="Связь с тех. поддержкой" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
+            </StackPanel>
+
+            <!-- ПРАВАЯ ЧАСТЬ -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Темная полоса заголовка -->
+                <Border Grid.Row="0" Background="#2c3e50">
+                    <TextBlock Text="ООО Торговые Автоматы" 
+                               Foreground="White" 
+                               FontSize="23" 
+                               VerticalAlignment="Center" 
+                               Margin="30,0,0,0" 
+                               FontWeight="Bold"/>
+                </Border>
+
+                <!-- !!! СЮДА БУДУТ ГРУЗИТЬСЯ СТРАНИЦЫ !!! -->
+                <!-- Заменил ScrollViewer на Frame -->
+                <Frame x:Name="MainFrame" 
+                       Grid.Row="1" 
+                       NavigationUIVisibility="Hidden" 
+                       Background="White"/>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>
