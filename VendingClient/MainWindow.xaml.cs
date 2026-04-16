@@ -45,5 +45,25 @@ namespace VendingClient
                 new AuthWindow().Show();
             }
         }
+        // Переменная для хранения состояния меню
+        private bool is_admin_open = false;
+
+        private void BtnAdminHeader_Click(object sender, RoutedEventArgs e)
+        {
+            is_admin_open = !is_admin_open;
+            AdminSubMenu.Visibility = is_admin_open ? Visibility.Visible : Visibility.Collapsed;
+
+            // Меняем стрелочку
+            BtnAdminHeader.Content = is_admin_open ? "▲ Администрирование" : "▼ Администрирование";
+        }
+
+        // Обработчик клика на "Торговые автоматы"
+        private void BtnVendingMachines_Click(object sender, RoutedEventArgs e)
+        {
+            // Открываем нашу новую страницу
+            MainFrame.Navigate(new VendingMachinesPage());
+        }
+
+        // Не забудь обработчик для Главной, если он был
     }
 }

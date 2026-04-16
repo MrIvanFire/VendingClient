@@ -1,7 +1,7 @@
 ﻿<Window x:Class="VendingClient.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Личный кабинет франчайзи" Height="750" Width="1100"
+        Title="Личный кабинет" Height="750" Width="1100"
         WindowStartupLocation="CenterScreen">
 
     <DockPanel>
@@ -16,7 +16,7 @@
 
                 <!-- Лого -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
-                    <Rectangle Width="35" Height="35" Fill="#2c3e50" RadiusX="4" RadiusY="4" Margin="0,0,10,0"/>
+                    <Rectangle Width="35" Height="35" Fill="#1a1a1a" RadiusX="4" RadiusY="4" Margin="0,0,10,0"/>
                     <TextBlock Text="VENDING SYSTEM" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Foreground="#333"/>
                 </StackPanel>
 
@@ -61,7 +61,18 @@
                 <Button Content="Монитор ТА" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14" Click="BtnMonitor_Click"/>
                 <Button Content="Детальные отчеты" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
                 <Button Content="Учет ТМЦ" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
-                <Button Content="Администрирование" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
+                <!-- Кнопка Администрирование (заголовок) -->
+                <Button x:Name="BtnAdminHeader" Content="▼ Администрирование" Background="#1a1a1a" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14" Click="BtnAdminHeader_Click"/>
+
+                <!-- Подменю (скрыто по умолчанию) -->
+                <StackPanel x:Name="AdminSubMenu" Background="#222" Visibility="Collapsed">
+                    <Button Content="Торговые автоматы" Background="Transparent" Foreground="#ccc" BorderThickness="0" Padding="35,10,20,10" HorizontalContentAlignment="Left" FontSize="13" Click="BtnVendingMachines_Click"/>
+                    <Button Content="Компании" Background="Transparent" Foreground="#ccc" BorderThickness="0" Padding="35,10,20,10" HorizontalContentAlignment="Left" FontSize="13"/>
+                    <Button Content="Пользователи" Background="Transparent" Foreground="#ccc" BorderThickness="0" Padding="35,10,20,10" HorizontalContentAlignment="Left" FontSize="13"/>
+                </StackPanel>
+
+                <!-- Остальные кнопки меню... -->
+                
                 <Button Content="Связь с тех. поддержкой" Background="Transparent" Foreground="White" BorderThickness="0" Padding="20,15" HorizontalContentAlignment="Left" FontSize="14"/>
             </StackPanel>
 
@@ -73,7 +84,7 @@
                 </Grid.RowDefinitions>
 
                 <!-- Темная полоса заголовка -->
-                <Border Grid.Row="0" Background="#2c3e50">
+                <Border Grid.Row="0" Background="#1a1a1a">
                     <TextBlock Text="ООО Торговые Автоматы" 
                                Foreground="White" 
                                FontSize="23" 

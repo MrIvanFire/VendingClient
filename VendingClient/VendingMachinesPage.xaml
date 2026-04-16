@@ -1,0 +1,91 @@
+﻿<Page x:Class="VendingClient.VendingMachinesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Торговые автоматы" Background="White">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="Торговые автоматы" FontSize="28" FontWeight="Bold" Foreground="#0056b3" Margin="0,0,0,20"/>
+
+        <!-- Панель управления -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Выбор строк -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,15,0">
+                <TextBlock Text="Строк:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="cbPageSize" Width="60" SelectionChanged="CbPageSize_SelectionChanged">
+                    <ComboBoxItem Content="10" IsSelected="True"/>
+                    <ComboBoxItem Content="20"/>
+                    <ComboBoxItem Content="50"/>
+                    <ComboBoxItem Content="100"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Поиск -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBox x:Name="txtSearch" Width="250" Padding="8" FontSize="14" BorderBrush="#ccc" TextChanged="TxtSearch_TextChanged"/>
+                <TextBlock Text="🔍" VerticalAlignment="Center" Margin="5,0,0,0" FontSize="16"/>
+            </StackPanel>
+
+            <!-- Кнопки -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="Добавить" Click="BtnAdd_Click" Background="White" Foreground="Black" BorderBrush="Black" BorderThickness="1" Padding="15,8" Margin="0,0,10,0" FontSize="14" Cursor="Hand"/>
+                <Button Content="Экспорт" Click="BtnExport_Click" Background="White" Foreground="Black" BorderBrush="Black" BorderThickness="1" Padding="15,8" FontSize="14" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ТАБЛИЦА -->
+        <DataGrid x:Name="dgMachines" Grid.Row="2" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False" 
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  AlternatingRowBackground="#f0f8ff"
+                  RowBackground="White">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="*"/>
+                <DataGridTextColumn Header="Компания" Binding="{Binding Company}" Width="*"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="80"/>
+                <DataGridTemplateColumn Header="Действия" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="🗑️" Click="BtnDelete_Click" Background="Transparent" BorderThickness="0" Cursor="Hand"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Статистика и Пагинация -->
+        <Grid Grid.Row="3" Margin="0,15,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="lblStats" Text="Записей: 0 из 0" VerticalAlignment="Center" FontSize="14" Foreground="#555"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnPrev" Content="&lt;" Width="35" Height="35" Click="BtnPrev_Click" Margin="0,0,5,0" FontSize="16" FontWeight="Bold" Background="White" BorderBrush="Black" BorderThickness="1" Cursor="Hand"/>
+                <StackPanel x:Name="pnlPageNumbers" Orientation="Horizontal" Margin="5,0"/>
+                <Button x:Name="btnNext" Content="&gt;" Width="35" Height="35" Click="BtnNext_Click" Margin="5,0,0,0" FontSize="16" FontWeight="Bold" Background="White" BorderBrush="Black" BorderThickness="1" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

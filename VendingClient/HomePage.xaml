@@ -7,7 +7,7 @@
         <StackPanel Margin="30">
             <TextBlock Text="Личный кабинет: Главная" FontSize="20" FontWeight="Bold" Margin="0,0,0,25" Foreground="#333"/>
 
-            <!-- СЕТКА 3 столбца, 2 строки -->
+            <!-- СЕТКА -->
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -15,70 +15,78 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="150"/>
-                    <RowDefinition Height="300"/>
+                    <RowDefinition Height="180"/>
+                    <RowDefinition Height="350"/>
                 </Grid.RowDefinitions>
 
-                <!-- Ячейка 1 -->
+                <!-- Ячейка 1: Эффективность сети -->
                 <Border Grid.Column="0" Grid.Row="0" BorderBrush="#e0e0e0" BorderThickness="1" Margin="0,0,10,10" CornerRadius="4">
                     <DockPanel>
                         <Border DockPanel.Dock="Top" Background="#f5f5f5" Padding="10" CornerRadius="4,4,0,0">
                             <TextBlock Text="Эффективность сети" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#555"/>
                         </Border>
                         <StackPanel Margin="15" VerticalAlignment="Center">
-                            <TextBlock Text="95%" FontSize="36" FontWeight="Bold" Foreground="#27ae60" HorizontalAlignment="Center"/>
-                            <TextBlock Text="работоспособных ТА" HorizontalAlignment="Center" Foreground="#777"/>
+                            <TextBlock x:Name="lblEfficiencyPercent" Text="0%" FontSize="42" FontWeight="Bold" Foreground="#27ae60" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="lblEfficiencyText" Text="Загрузка..." HorizontalAlignment="Center" Foreground="#777"/>
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Ячейка 2 -->
+                <!-- Ячейка 2: Состояние сети (Диаграмма) -->
                 <Border Grid.Column="1" Grid.Row="0" BorderBrush="#e0e0e0" BorderThickness="1" Margin="5,0,5,10" CornerRadius="4">
                     <DockPanel>
                         <Border DockPanel.Dock="Top" Background="#f5f5f5" Padding="10" CornerRadius="4,4,0,0">
                             <TextBlock Text="Состояние сети" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#555"/>
                         </Border>
-                        <StackPanel Margin="15" VerticalAlignment="Center">
-                            <TextBlock Text="Диаграмма статусов" HorizontalAlignment="Center" Foreground="#999"/>
+                        <!-- Место для диаграммы -->
+                        <StackPanel Margin="10" VerticalAlignment="Center">
+                            <TextBlock x:Name="lblStatusWork" Text="🟢 Работает: 0" Margin="0,5"/>
+                            <TextBlock x:Name="lblStatusRepair" Text="🟠 В ремонте: 0" Margin="0,5"/>
+                            <TextBlock x:Name="lblStatusOff" Text="🔴 Не работает: 0" Margin="0,5"/>
+                            <!-- Если подключишь LiveCharts, замени этот StackPanel на контрол PieChart -->
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Ячейка 3 -->
+                <!-- Ячейка 3: Сводка -->
                 <Border Grid.Column="2" Grid.Row="0" BorderBrush="#e0e0e0" BorderThickness="1" Margin="10,0,0,10" CornerRadius="4">
                     <DockPanel>
                         <Border DockPanel.Dock="Top" Background="#f5f5f5" Padding="10" CornerRadius="4,4,0,0">
                             <TextBlock Text="Сводка" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#555"/>
                         </Border>
                         <StackPanel Margin="15">
-                            <TextBlock Text="Продажи: 1.2 млн ₽" Margin="0,0,0,5"/>
-                            <TextBlock Text="Инкассация: 5 раз" Margin="0,0,0,5"/>
-                            <TextBlock Text="Обслуживание: 2" />
+                            <TextBlock x:Name="lblTotalSales" Text="Продажи: 0 ₽" Margin="0,0,0,8" FontSize="14"/>
+                            <TextBlock x:Name="lblCashouts" Text="Инкассация: 0 раз" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="lblServices" Text="Обслуживание: 0" />
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Ячейка 4 (Объединенная) -->
+                <!-- Ячейка 4: Динамика продаж (График) -->
                 <Border Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="#e0e0e0" BorderThickness="1" Margin="0,0,10,0" CornerRadius="4">
                     <DockPanel>
                         <Border DockPanel.Dock="Top" Background="#f5f5f5" Padding="10" CornerRadius="4,4,0,0">
                             <TextBlock Text="Динамика продаж за последние 10 дней" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#555"/>
                         </Border>
-                        <StackPanel Margin="15" VerticalAlignment="Center">
-                            <TextBlock Text="Здесь будет большой график" HorizontalAlignment="Center" Foreground="#999"/>
+                        <StackPanel Margin="20" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="📈 График продаж будет здесь" FontSize="18" Foreground="#999" HorizontalAlignment="Center"/>
+                            <TextBlock Text="(Требуется установка библиотеки LiveCharts)" FontSize="12" Foreground="#ccc" HorizontalAlignment="Center"/>
+                            <!-- Сюда вставляется контрол графика -->
                         </StackPanel>
                     </DockPanel>
                 </Border>
 
-                <!-- Ячейка 5 -->
+                <!-- Ячейка 5: Новости -->
                 <Border Grid.Column="2" Grid.Row="1" BorderBrush="#e0e0e0" BorderThickness="1" Margin="10,0,0,0" CornerRadius="4">
                     <DockPanel>
                         <Border DockPanel.Dock="Top" Background="#f5f5f5" Padding="10" CornerRadius="4,4,0,0">
                             <TextBlock Text="Новости" FontWeight="Bold" HorizontalAlignment="Center" Foreground="#555"/>
                         </Border>
-                        <StackPanel Margin="15">
-                            <TextBlock Text="• Новости..." FontSize="12" TextWrapping="Wrap"/>
-                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="pnlNews" Margin="15">
+                                <TextBlock Text="• Нет новых новостей" FontStyle="Italic" Foreground="#999"/>
+                            </StackPanel>
+                        </ScrollViewer>
                     </DockPanel>
                 </Border>
             </Grid>
